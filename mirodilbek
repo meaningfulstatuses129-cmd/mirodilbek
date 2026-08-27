@@ -1,0 +1,850 @@
+```html
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mening Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#080812;
+    color:white;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:70px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 8%;
+
+    background:rgba(8,8,18,.85);
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid rgba(255,255,255,.1);
+
+    z-index:1000;
+}
+
+.logo{
+    color:#b14cff;
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#b14cff;
+}
+
+/* HOME */
+
+#home{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:100px 20px;
+
+    background:
+    radial-gradient(circle at top,#4b0b82,#080812 50%);
+}
+
+.home h1{
+    font-size:65px;
+    margin-bottom:20px;
+}
+
+.home h1 span{
+    color:#c77dff;
+}
+
+.home p{
+    color:#aaa;
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 30px;
+
+    border-radius:30px;
+
+    background:#7b2cbf;
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#9d4edd;
+    transform:scale(1.05);
+}
+
+/* SECTION */
+
+section{
+    padding:100px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:40px;
+}
+
+/* ABOUT */
+
+.about{
+    max-width:800px;
+    margin:auto;
+
+    text-align:center;
+
+    color:#aaa;
+
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* UPLOAD */
+
+.upload{
+    max-width:700px;
+    margin:auto;
+
+    padding:30px;
+
+    text-align:center;
+
+    border:2px dashed #7b2cbf;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.03);
+}
+
+.upload h3{
+    margin-bottom:10px;
+}
+
+.upload p{
+    color:#aaa;
+    margin-bottom:20px;
+}
+
+.upload input{
+    color:white;
+}
+
+/* GALLERY */
+
+.gallery{
+    max-width:1200px;
+    margin:40px auto 0;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(230px,1fr));
+
+    gap:20px;
+}
+
+.photo{
+    position:relative;
+
+    height:260px;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    background:#111;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.3);
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.4s;
+}
+
+.photo:hover img{
+    transform:scale(1.08);
+}
+
+.delete{
+    position:absolute;
+
+    top:10px;
+    right:10px;
+
+    width:38px;
+    height:38px;
+
+    border:0;
+    border-radius:50%;
+
+    background:rgba(0,0,0,.75);
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    z-index:5;
+}
+
+.delete:hover{
+    background:#ff1744;
+}
+
+/* EMPTY */
+
+.empty{
+    text-align:center;
+    color:#777;
+    margin-top:40px;
+}
+
+/* CONTACT */
+
+.contact{
+    max-width:600px;
+    margin:auto;
+}
+
+.contact input,
+.contact textarea{
+    width:100%;
+
+    padding:15px;
+
+    margin-bottom:15px;
+
+    border:0;
+    outline:none;
+
+    border-radius:10px;
+
+    background:#151525;
+
+    color:white;
+}
+
+.contact textarea{
+    height:140px;
+    resize:none;
+}
+
+.contact button{
+    width:100%;
+
+    padding:15px;
+
+    border:0;
+    border-radius:10px;
+
+    background:#7b2cbf;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+
+    padding:30px;
+
+    background:#05050c;
+
+    color:#777;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    nav{
+        padding:0 20px;
+    }
+
+    nav ul{
+        gap:12px;
+    }
+
+    nav a{
+        font-size:12px;
+    }
+
+    .home h1{
+        font-size:40px;
+    }
+
+    .title{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        PORTFOLIO
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="#home">Bosh sahifa</a>
+        </li>
+
+        <li>
+            <a href="#about">Men haqimda</a>
+        </li>
+
+        <li>
+            <a href="#gallery">Gallery</a>
+        </li>
+
+        <li>
+            <a href="#contact">Aloqa</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- HOME -->
+
+<section id="home">
+
+    <div class="home">
+
+        <h1>
+            Salom, men
+            <span>Sizning ismingiz</span>
+        </h1>
+
+        <p>
+            Bu mening shaxsiy portfolio saytim 🚀
+        </p>
+
+        <a href="#gallery" class="btn">
+            Galleryni ko‘rish
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2 class="title">
+        Men haqimda
+    </h2>
+
+    <div class="about">
+
+        <p>
+            Salom! Men o‘z portfolio saytimni
+            yaratdim. Bu yerda o‘zim haqimdagi
+            ma'lumotlar, rasmlar va loyihalarimni
+            joylashtiraman.
+        </p>
+
+        <br>
+
+        <p>
+            Bu matnlarni o‘zingga moslab
+            o‘zgartirishing mumkin.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+    <h2 class="title">
+        📸 Mening Gallerym
+    </h2>
+
+
+    <div class="upload">
+
+        <h3>
+            Galleryga rasm qo‘shish
+        </h3>
+
+        <p>
+            Kompyuter yoki telefoningizdan
+            rasmlarni tanlang
+        </p>
+
+        <input
+            type="file"
+            id="imageInput"
+            accept="image/*"
+            multiple
+        >
+
+    </div>
+
+
+    <div
+        id="galleryBox"
+        class="gallery"
+    ></div>
+
+
+    <div
+        id="empty"
+        class="empty"
+    >
+        Hozircha rasm qo‘shilmagan 📷
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h2 class="title">
+        📞 Aloqa
+    </h2>
+
+    <div class="contact">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Ismingiz"
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email"
+        >
+
+        <textarea
+            id="message"
+            placeholder="Xabaringiz..."
+        ></textarea>
+
+        <button onclick="sendMessage()">
+            Xabar yuborish
+        </button>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    © 2026 Mening Portfolio Saytim
+
+</footer>
+
+
+<script>
+
+/* =========================================
+   INDEXEDDB
+========================================= */
+
+let db;
+
+
+/* DATABASE OCHISH */
+
+const request =
+    indexedDB.open("MyPortfolioDB",1);
+
+
+/* DATABASE YARATISH */
+
+request.onupgradeneeded = function(event){
+
+    db = event.target.result;
+
+
+    if(!db.objectStoreNames.contains("photos")){
+
+        db.createObjectStore(
+            "photos",
+            {
+                keyPath:"id",
+                autoIncrement:true
+            }
+        );
+
+    }
+
+};
+
+
+/* DATABASE TAYYOR */
+
+request.onsuccess = function(event){
+
+    db = event.target.result;
+
+    loadPhotos();
+
+};
+
+
+/* XATO */
+
+request.onerror = function(){
+
+    alert(
+        "Database ochilmadi!"
+    );
+
+};
+
+
+/* =========================================
+   RASM TANLASH
+========================================= */
+
+const imageInput =
+    document.getElementById("imageInput");
+
+
+imageInput.addEventListener(
+    "change",
+    function(){
+
+        const files =
+            Array.from(imageInput.files);
+
+
+        files.forEach(file => {
+
+            if(!file.type.startsWith("image/")){
+                return;
+            }
+
+
+            savePhoto(file);
+
+        });
+
+
+        imageInput.value = "";
+
+    }
+);
+
+
+/* =========================================
+   RASMNI DATABASEGA SAQLASH
+========================================= */
+
+function savePhoto(file){
+
+    const transaction =
+        db.transaction(
+            ["photos"],
+            "readwrite"
+        );
+
+
+    const store =
+        transaction.objectStore("photos");
+
+
+    store.add({
+        image:file,
+        name:file.name,
+        date:Date.now()
+    });
+
+
+    transaction.oncomplete =
+        function(){
+
+            loadPhotos();
+
+        };
+
+}
+
+
+/* =========================================
+   RASMLARNI YUKLASH
+========================================= */
+
+function loadPhotos(){
+
+    const gallery =
+        document.getElementById("galleryBox");
+
+    const empty =
+        document.getElementById("empty");
+
+
+    gallery.innerHTML = "";
+
+
+    const transaction =
+        db.transaction(
+            ["photos"],
+            "readonly"
+        );
+
+
+    const store =
+        transaction.objectStore("photos");
+
+
+    const request =
+        store.getAll();
+
+
+    request.onsuccess =
+        function(){
+
+            const photos =
+                request.result;
+
+
+            if(photos.length === 0){
+
+                empty.style.display =
+                    "block";
+
+                return;
+
+            }
+
+
+            empty.style.display =
+                "none";
+
+
+            photos.forEach(photo => {
+
+                showPhoto(photo);
+
+            });
+
+        };
+
+}
+
+
+/* =========================================
+   RASMNI EKRANGA CHIQARISH
+========================================= */
+
+function showPhoto(photo){
+
+    const gallery =
+        document.getElementById("galleryBox");
+
+
+    const item =
+        document.createElement("div");
+
+    item.className =
+        "photo";
+
+
+    const img =
+        document.createElement("img");
+
+
+    const deleteButton =
+        document.createElement("button");
+
+    deleteButton.className =
+        "delete";
+
+    deleteButton.innerHTML =
+        "✕";
+
+
+    /* BLOB URL */
+
+    const imageURL =
+        URL.createObjectURL(photo.image);
+
+
+    img.src =
+        imageURL;
+
+
+    /* O‘CHIRISH */
+
+    deleteButton.onclick =
+        function(){
+
+            deletePhoto(photo.id);
+
+        };
+
+
+    item.appendChild(img);
+
+    item.appendChild(deleteButton);
+
+    gallery.appendChild(item);
+
+}
+
+
+/* =========================================
+   RASMNI O‘CHIRISH
+========================================= */
+
+function deletePhoto(id){
+
+    if(
+        !confirm(
+            "Bu rasmni o‘chirmoqchimisiz?"
+        )
+    ){
+        return;
+    }
+
+
+    const transaction =
+        db.transaction(
+            ["photos"],
+            "readwrite"
+        );
+
+
+    const store =
+        transaction.objectStore("photos");
+
+
+    store.delete(id);
+
+
+    transaction.oncomplete =
+        function(){
+
+            loadPhotos();
+
+        };
+
+}
+
+
+/* =========================================
+   XABAR
+========================================= */
+
+function sendMessage(){
+
+    const name =
+        document.getElementById("name").value;
+
+
+    const email =
+        document.getElementById("email").value;
+
+
+    const message =
+        document.getElementById("message").value;
+
+
+    if(
+        name === "" ||
+        email === "" ||
+        message === ""
+    ){
+
+        alert(
+            "Iltimos, barcha joylarni to‘ldiring!"
+        );
+
+        return;
+
+    }
+
+
+    alert(
+        "Xabaringiz tayyor! 🚀"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
+```
